@@ -1,1 +1,1 @@
-export const APP_NAME = 'My project'
+export const APP_NAME = 'App Registry'

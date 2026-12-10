@@ -12,7 +12,12 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AuthenticatedRouteImport } from './routes/_authenticated'
 import { Route as SignInRouteImport } from './routes/sign-in'
-import { Route as AuthenticatedAdminRouteImport } from './routes/_authenticated/admin'
+import { Route as AuthenticatedReviewRouteImport } from './routes/_authenticated/review'
+import { Route as AuthenticatedSummaryRouteImport } from './routes/_authenticated/summary'
+import { Route as AuthenticatedAppsIndexRouteImport } from './routes/_authenticated/apps/index'
+import { Route as AuthenticatedAppsNewRouteImport } from './routes/_authenticated/apps/new'
+import { Route as AuthenticatedAppsAppIdIndexRouteImport } from './routes/_authenticated/apps/$appId/index'
+import { Route as AuthenticatedAppsAppIdEditRouteImport } from './routes/_authenticated/apps/$appId/edit'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -28,36 +33,103 @@ const SignInRoute = SignInRouteImport.update({
   path: '/sign-in',
   getParentRoute: () => rootRouteImport,
 } as any)
-const AuthenticatedAdminRoute = AuthenticatedAdminRouteImport.update({
-  id: '/admin',
-  path: '/admin',
+const AuthenticatedReviewRoute = AuthenticatedReviewRouteImport.update({
+  id: '/review',
+  path: '/review',
   getParentRoute: () => AuthenticatedRoute,
 } as any)
+const AuthenticatedSummaryRoute = AuthenticatedSummaryRouteImport.update({
+  id: '/summary',
+  path: '/summary',
+  getParentRoute: () => AuthenticatedRoute,
+} as any)
+const AuthenticatedAppsIndexRoute = AuthenticatedAppsIndexRouteImport.update({
+  id: '/apps/',
+  path: '/apps/',
+  getParentRoute: () => AuthenticatedRoute,
+} as any)
+const AuthenticatedAppsNewRoute = AuthenticatedAppsNewRouteImport.update({
+  id: '/apps/new',
+  path: '/apps/new',
+  getParentRoute: () => AuthenticatedRoute,
+} as any)
+const AuthenticatedAppsAppIdIndexRoute =
+  AuthenticatedAppsAppIdIndexRouteImport.update({
+    id: '/apps/$appId/',
+    path: '/apps/$appId/',
+    getParentRoute: () => AuthenticatedRoute,
+  } as any)
+const AuthenticatedAppsAppIdEditRoute =
+  AuthenticatedAppsAppIdEditRouteImport.update({
+    id: '/apps/$appId/edit',
+    path: '/apps/$appId/edit',
+    getParentRoute: () => AuthenticatedRoute,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/sign-in': typeof SignInRoute
-  '/admin': typeof AuthenticatedAdminRoute
+  '/review': typeof AuthenticatedReviewRoute
+  '/summary': typeof AuthenticatedSummaryRoute
+  '/apps/new': typeof AuthenticatedAppsNewRoute
+  '/apps/': typeof AuthenticatedAppsIndexRoute
+  '/apps/$appId/edit': typeof AuthenticatedAppsAppIdEditRoute
+  '/apps/$appId/': typeof AuthenticatedAppsAppIdIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/sign-in': typeof SignInRoute
-  '/admin': typeof AuthenticatedAdminRoute
+  '/review': typeof AuthenticatedReviewRoute
+  '/summary': typeof AuthenticatedSummaryRoute
+  '/apps/new': typeof AuthenticatedAppsNewRoute
+  '/apps': typeof AuthenticatedAppsIndexRoute
+  '/apps/$appId/edit': typeof AuthenticatedAppsAppIdEditRoute
+  '/apps/$appId': typeof AuthenticatedAppsAppIdIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/_authenticated': typeof AuthenticatedRouteWithChildren
   '/sign-in': typeof SignInRoute
-  '/_authenticated/admin': typeof AuthenticatedAdminRoute
+  '/_authenticated/review': typeof AuthenticatedReviewRoute
+  '/_authenticated/summary': typeof AuthenticatedSummaryRoute
+  '/_authenticated/apps/new': typeof AuthenticatedAppsNewRoute
+  '/_authenticated/apps/': typeof AuthenticatedAppsIndexRoute
+  '/_authenticated/apps/$appId/edit': typeof AuthenticatedAppsAppIdEditRoute
+  '/_authenticated/apps/$appId/': typeof AuthenticatedAppsAppIdIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/sign-in' | '/admin'
+  fullPaths:
+    | '/'
+    | '/sign-in'
+    | '/review'
+    | '/summary'
+    | '/apps/new'
+    | '/apps/'
+    | '/apps/$appId/edit'
+    | '/apps/$appId/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/sign-in' | '/admin'
+  to:
+    | '/'
+    | '/sign-in'
+    | '/review'
+    | '/summary'
+    | '/apps/new'
+    | '/apps'
+    | '/apps/$appId/edit'
+    | '/apps/$appId'
   id:
-    '__root__' | '/' | '/_authenticated' | '/sign-in' | '/_authenticated/admin'
+    | '__root__'
+    | '/'
+    | '/_authenticated'
+    | '/sign-in'
+    | '/_authenticated/review'
+    | '/_authenticated/summary'
+    | '/_authenticated/apps/new'
+    | '/_authenticated/apps/'
+    | '/_authenticated/apps/$appId/edit'
+    | '/_authenticated/apps/$appId/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -89,22 +161,67 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SignInRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/_authenticated/admin': {
-      id: '/_authenticated/admin'
-      path: '/admin'
-      fullPath: '/admin'
-      preLoaderRoute: typeof AuthenticatedAdminRouteImport
+    '/_authenticated/review': {
+      id: '/_authenticated/review'
+      path: '/review'
+      fullPath: '/review'
+      preLoaderRoute: typeof AuthenticatedReviewRouteImport
+      parentRoute: typeof AuthenticatedRoute
+    }
+    '/_authenticated/summary': {
+      id: '/_authenticated/summary'
+      path: '/summary'
+      fullPath: '/summary'
+      preLoaderRoute: typeof AuthenticatedSummaryRouteImport
+      parentRoute: typeof AuthenticatedRoute
+    }
+    '/_authenticated/apps/': {
+      id: '/_authenticated/apps/'
+      path: '/apps'
+      fullPath: '/apps/'
+      preLoaderRoute: typeof AuthenticatedAppsIndexRouteImport
+      parentRoute: typeof AuthenticatedRoute
+    }
+    '/_authenticated/apps/new': {
+      id: '/_authenticated/apps/new'
+      path: '/apps/new'
+      fullPath: '/apps/new'
+      preLoaderRoute: typeof AuthenticatedAppsNewRouteImport
+      parentRoute: typeof AuthenticatedRoute
+    }
+    '/_authenticated/apps/$appId/': {
+      id: '/_authenticated/apps/$appId/'
+      path: '/apps/$appId'
+      fullPath: '/apps/$appId/'
+      preLoaderRoute: typeof AuthenticatedAppsAppIdIndexRouteImport
+      parentRoute: typeof AuthenticatedRoute
+    }
+    '/_authenticated/apps/$appId/edit': {
+      id: '/_authenticated/apps/$appId/edit'
+      path: '/apps/$appId/edit'
+      fullPath: '/apps/$appId/edit'
+      preLoaderRoute: typeof AuthenticatedAppsAppIdEditRouteImport
       parentRoute: typeof AuthenticatedRoute
     }
   }
 }
 
 interface AuthenticatedRouteChildren {
-  AuthenticatedAdminRoute: typeof AuthenticatedAdminRoute
+  AuthenticatedReviewRoute: typeof AuthenticatedReviewRoute
+  AuthenticatedSummaryRoute: typeof AuthenticatedSummaryRoute
+  AuthenticatedAppsNewRoute: typeof AuthenticatedAppsNewRoute
+  AuthenticatedAppsIndexRoute: typeof AuthenticatedAppsIndexRoute
+  AuthenticatedAppsAppIdEditRoute: typeof AuthenticatedAppsAppIdEditRoute
+  AuthenticatedAppsAppIdIndexRoute: typeof AuthenticatedAppsAppIdIndexRoute
 }
 
 const AuthenticatedRouteChildren: AuthenticatedRouteChildren = {
-  AuthenticatedAdminRoute: AuthenticatedAdminRoute,
+  AuthenticatedReviewRoute: AuthenticatedReviewRoute,
+  AuthenticatedSummaryRoute: AuthenticatedSummaryRoute,
+  AuthenticatedAppsNewRoute: AuthenticatedAppsNewRoute,
+  AuthenticatedAppsIndexRoute: AuthenticatedAppsIndexRoute,
+  AuthenticatedAppsAppIdEditRoute: AuthenticatedAppsAppIdEditRoute,
+  AuthenticatedAppsAppIdIndexRoute: AuthenticatedAppsAppIdIndexRoute,
 }
 
 const AuthenticatedRouteWithChildren = AuthenticatedRoute._addFileChildren(

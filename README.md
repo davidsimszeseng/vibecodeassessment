@@ -1,19 +1,21 @@
-# Spaceship Starter Kit (TanStack Start)
+# App Registry
 
-A technical kit to quickly build new products on [Spaceship](https://spaceship.gov.sg) from [Open Government Products](https://open.gov.sg), Singapore. This version is built on [TanStack Start](https://tanstack.com/start); backend logic lives in server functions (`src/server/`), not tRPC.
+A registration and assessment system for IT to review vibe-coded apps built by officers in other departments, and decide whether they are safe to deploy. Built on the [Spaceship](https://spaceship.gov.sg) starter kit (TanStack Start, DynamoDB, Tailwind and shadcn/ui).
 
 ## Features
 
-- ⚡ Full-stack React with TanStack Start (TanStack Router, Vite, Nitro)
-- 🧙‍♂️ E2E typesafety with server functions and Zod-validated inputs
-- 🗄️ DynamoDB with a typed model layer (local DynamoDB included for development)
-- 🔑 Email OTP sign-in with a server-checked `_authenticated` route layout
-- ✉️ Email sending and 🤖 LLM access through Spaceship project services
-- 📈 Visit, event and survey analytics
-- 🎨 Tailwind CSS v4 and shadcn/ui, with a ready-made page shell, 404 and error UI
-- 🔐 Env var validation (`src/env.ts`), pino logging
-- ✅ Vitest unit tests and a client bundle check
-- 🚀 Deployment with Amplify
+- Email one-time-code sign-in; IT assessors and approvers are set in `src/server/roles.ts`
+- Officers register an app (purpose, owner, link, data classification, data types, third-party services, users), save drafts, and upload small supporting documents (up to 250 KB each, 5 per app)
+- IT assessors work through a fixed checklist (security, data protection, code quality, infrastructure) rated pass / fail / not applicable, then recommend an outcome
+- IT approvers make the final decision: approved, approved with conditions, changes required or rejected
+- Resubmission after "changes required", with every submission round kept
+- IT list of all apps filterable by status, and a summary of apps per status and average days to decision
+- Email notifications via Postman: IT is alerted on new submissions, officers on status changes
+- Analytics events and two surveys (officer after submitting, assessor after recommending)
+
+The checklist in `src/constants/assessment.ts` is a starter draft: IT must verify it against the CAAS vibe code policy and IM8.
+
+See `blueprint.md` for the full plan and validation approach.
 
 ## Prerequisites
 

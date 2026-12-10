@@ -1,0 +1,18 @@
+{
+  "nodes": [
+    { "id": "registration_started" },
+    { "id": "registration_submitted" },
+    { "id": "assessment_started" },
+    { "id": "assessment_recommended" },
+    { "id": "decision_made" },
+    { "id": "registration_resubmitted", "optional": true }
+  ],
+  "links": [
+    { "from": "registration_started", "to": "registration_submitted" },
+    { "from": "registration_submitted", "to": "assessment_started" },
+    { "from": "assessment_started", "to": "assessment_recommended" },
+    { "from": "assessment_recommended", "to": "decision_made" },
+    { "from": "decision_made", "to": "registration_resubmitted" },
+    { "from": "registration_resubmitted", "to": "assessment_started" }
+  ]
+}

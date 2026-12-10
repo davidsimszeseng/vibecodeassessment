@@ -37,6 +37,6 @@ describe('safeCallbackUrl', () => {
   })
   it.each([undefined, '', 'https://evil.com', '//evil.com', '/\\evil.com'])(
     'falls back for %s',
-    (u) => expect(safeCallbackUrl(u)).toBe('/admin'),
+    (u) => expect(safeCallbackUrl(u)).toBe('/apps'),
   )
 })

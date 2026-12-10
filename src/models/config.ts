@@ -1,5 +1,5 @@
 import type { DatabaseConfig } from '#/lib/dynamodb/registry'
 
 export const config: DatabaseConfig = {
-  tableNamePrefix: 'tss-starter',
+  tableNamePrefix: 'cmx425p2i0wng1t44u7dbshfn',
 }

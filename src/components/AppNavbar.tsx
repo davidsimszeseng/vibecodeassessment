@@ -10,6 +10,7 @@ import {
 import { APP_NAME } from '#/constants/branding'
 import { AUTHENTICATED_HOME, SIGN_IN } from '#/lib/routes'
 import { logout, type MeSelect } from '#/server/auth'
+import type { Access } from '#/types/apps'
 
 const getInitials = (name: string) =>
   name
@@ -19,7 +20,13 @@ const getInitials = (name: string) =>
     .toUpperCase()
     .slice(0, 2)
 
-export const AppNavbar = ({ user }: { user: MeSelect }) => {
+export const AppNavbar = ({
+  user,
+  access,
+}: {
+  user: MeSelect
+  access: Access
+}) => {
   const router = useRouter()
 
   const handleLogout = async () => {
@@ -31,12 +38,37 @@ export const AppNavbar = ({ user }: { user: MeSelect }) => {
   return (
     <div className="flex-none">
       <div className="flex w-full items-center justify-between border-b border-border bg-white px-4 py-1.5 md:px-6 lg:px-8">
-        <Link
-          to={AUTHENTICATED_HOME}
-          className="mx-auto text-sm font-medium no-underline hover:no-underline sm:mx-0"
-        >
-          {APP_NAME}
-        </Link>
+        <nav className="flex items-center gap-4 text-sm sm:gap-6">
+          <Link
+            to={AUTHENTICATED_HOME}
+            className="font-semibold no-underline hover:no-underline"
+          >
+            {APP_NAME}
+          </Link>
+          <Link
+            to="/apps"
+            activeOptions={{ exact: true }}
+            className="text-muted-foreground no-underline hover:text-foreground [&.active]:font-medium [&.active]:text-foreground"
+          >
+            My apps
+          </Link>
+          {access.isIT && (
+            <>
+              <Link
+                to="/review"
+                className="text-muted-foreground no-underline hover:text-foreground [&.active]:font-medium [&.active]:text-foreground"
+              >
+                All apps
+              </Link>
+              <Link
+                to="/summary"
+                className="text-muted-foreground no-underline hover:text-foreground [&.active]:font-medium [&.active]:text-foreground"
+              >
+                Summary
+              </Link>
+            </>
+          )}
+        </nav>
         <DropdownMenu>
           <DropdownMenuTrigger asChild>
             <button

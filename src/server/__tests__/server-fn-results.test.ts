@@ -34,7 +34,24 @@ vi.mock('#/server/auth/auth.service', () => ({
   getUser: async () => null,
 }))
 vi.mock('#/server/auth/session', () => ({
-  getSession: async () => ({ save: async () => undefined }),
+  getSession: async () => ({
+    userId: 'a@open.gov.sg',
+    save: async () => undefined,
+  }),
+}))
+vi.mock('#/server/apps.service', () => ({
+  listMyApps: async () => [],
+  listAllApps: async () => [],
+  getAppDetail: async () => ({}),
+  saveDraft: async () => ({ id: 'x' }),
+  submitApp: async () => ({ id: 'x' }),
+  uploadDocument: async () => ({}),
+  deleteDocument: async () => ({ id: 'x' }),
+  downloadDocument: async () => ({}),
+  saveAssessment: async () => ({}),
+  recommend: async () => ({}),
+  decide: async () => ({}),
+  getSummary: async () => ({}),
 }))
 
 const data = {
@@ -49,6 +66,7 @@ const data = {
 const modules = {
   auth: () => import('#/server/auth'),
   analytics: () => import('#/server/analytics'),
+  apps: () => import('#/server/apps'),
 }
 
 describe.each(Object.entries(modules))('%s server functions', (_name, load) => {

@@ -1,0 +1,2 @@
+export const OFFICER_SUBMISSION_SURVEY_ID = 'cmx4dqlaz175b2043desqho88'
+export const ASSESSOR_RECOMMENDATION_SURVEY_ID = 'cmx4dqo80174k1t44tz93f0hc'
